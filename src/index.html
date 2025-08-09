@@ -5,10 +5,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
     <title>Stencil Component Starter</title>
 
+    <link rel="stylesheet" href="/build/stencil-cmps.css" />
     <script type="module" src="/build/stencil-cmps.esm.js"></script>
     <script nomodule src="/build/stencil-cmps.js"></script>
   </head>
   <body>
-    <my-component first="Stencil" middle="'Don't call me a framework'" last="JS"></my-component>
+    <div class="container">
+      
+      <!-- Data Graph Component Demo -->
+      <div style="margin-top: 3rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Data Graph Component Demo</h2>
+        
+        <!-- Sample data for demonstration -->
+        <script>
+          // Create sample data for demonstration
+          window.sampleData = [
+            [0, 10], [1, 15], [2, 8], [3, 20], [4, 12], [5, 18], [6, 25], [7, 16], [8, 22], [9, 19],
+            [10, 30], [11, 28], [12, 35], [13, 32], [14, 38], [15, 40], [16, 36], [17, 42], [18, 39], [19, 45]
+          ];
+          
+          // Create a data URL for the component
+          const dataBlob = new Blob([JSON.stringify(window.sampleData)], { type: 'application/json' });
+          window.sampleDataUrl = URL.createObjectURL(dataBlob);
+        </script>
+        
+        <!-- Graph with default settings -->
+        <div style="margin-bottom: 2rem;">
+          <h3>Default Graph</h3>
+          <data-graph 
+            data-url="javascript:void(0)" 
+            x-axis-name="Time" 
+            y-axis-name="Value"
+            color="#007bff"
+            x-step="5"
+            y-step="5">
+          </data-graph>
+        </div>
+        
+        <!-- Graph with custom settings -->
+        <div style="margin-bottom: 2rem;">
+          <h3>Custom Graph</h3>
+          <data-graph 
+            data-url="javascript:void(0)" 
+            x-axis-name="X Coordinate" 
+            y-axis-name="Y Coordinate"
+            color="#e74c3c"
+            x-step="2"
+            y-step="3">
+          </data-graph>
+        </div>
+        
+        <!-- Graph with different color -->
+        <div style="margin-bottom: 2rem;">
+          <h3>Green Graph</h3>
+          <data-graph 
+            data-url="javascript:void(0)" 
+            x-axis-name="Index" 
+            y-axis-name="Score"
+            color="#27ae60"
+            x-step="4"
+            y-step="5">
+          </data-graph>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="card" style="margin-top: 2rem;">
+          <div class="card-header">How to Use the Data Graph Component</div>
+          <div class="card-body">
+            <p>The <code>data-graph</code> component accepts the following properties:</p>
+            <ul>
+              <li><strong>data-url</strong>: URL to fetch JSON data in format <code>[[x,y], [x2,y2], ...]</code></li>
+              <li><strong>x-axis-name</strong>: Label for the X-axis (default: "X Axis")</li>
+              <li><strong>y-axis-name</strong>: Label for the Y-axis (default: "Y Axis")</li>
+              <li><strong>color</strong>: Color for the graph line and points (default: "#007bff")</li>
+              <li><strong>x-step</strong>: Step size for X-axis grid lines (default: 5)</li>
+              <li><strong>y-step</strong>: Step size for Y-axis grid lines (default: 5)</li>
+            </ul>
+            <p><strong>Note:</strong> For this demo, the graphs show sample data. In a real application, you would provide a valid URL that returns JSON data in the required format.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <script>
+      // Set the data URL for all graphs after the page loads
+      document.addEventListener('DOMContentLoaded', function() {
+        const graphs = document.querySelectorAll('data-graph');
+        graphs.forEach(graph => {
+          // Set the sample data URL
+          graph.setAttribute('data-url', window.sampleDataUrl);
+        });
+      });
+    </script>
   </body>
 </html>

@@ -2,6 +2,7 @@ import { Config } from '@stencil/core';
 
 export const config: Config = {
   namespace: 'stencil-cmps',
+  globalStyle: 'src/styles/main.scss',
   outputTargets: [
     {
       type: 'dist',

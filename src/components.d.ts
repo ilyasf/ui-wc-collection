@@ -6,56 +6,74 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface MyComponent {
+    interface DataGraph {
         /**
-          * The first name
+          * @default '#007bff'
          */
-        "first": string;
+        "color": string;
+        "dataUrl"?: string;
         /**
-          * The last name
+          * @default 'X Axis'
          */
-        "last": string;
+        "xAxisName": string;
         /**
-          * The middle name
+          * @default 5
          */
-        "middle": string;
+        "xStep": number;
+        /**
+          * @default 'Y Axis'
+         */
+        "yAxisName": string;
+        /**
+          * @default 5
+         */
+        "yStep": number;
     }
 }
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLDataGraphElement extends Components.DataGraph, HTMLStencilElement {
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    var HTMLDataGraphElement: {
+        prototype: HTMLDataGraphElement;
+        new (): HTMLDataGraphElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "data-graph": HTMLDataGraphElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
+    interface DataGraph {
         /**
-          * The first name
+          * @default '#007bff'
          */
-        "first"?: string;
+        "color"?: string;
+        "dataUrl"?: string;
         /**
-          * The last name
+          * @default 'X Axis'
          */
-        "last"?: string;
+        "xAxisName"?: string;
         /**
-          * The middle name
+          * @default 5
          */
-        "middle"?: string;
+        "xStep"?: number;
+        /**
+          * @default 'Y Axis'
+         */
+        "yAxisName"?: string;
+        /**
+          * @default 5
+         */
+        "yStep"?: number;
     }
     interface IntrinsicElements {
-        "my-component": MyComponent;
+        "data-graph": DataGraph;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "data-graph": LocalJSX.DataGraph & JSXBase.HTMLAttributes<HTMLDataGraphElement>;
         }
     }
 }

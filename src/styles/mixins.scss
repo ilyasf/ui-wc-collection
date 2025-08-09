@@ -1,0 +1,83 @@
+// Responsive mixins
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) { @content; }
+  }
+}
+
+// Flexbox mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// Button mixins
+@mixin button-variant($background, $border, $color) {
+  background-color: $background;
+  border: 1px solid $border;
+  color: $color;
+  
+  &:hover {
+    background-color: darken($background, 10%);
+    border-color: darken($border, 10%);
+  }
+  
+  &:active {
+    background-color: darken($background, 15%);
+  }
+}
+
+// Typography mixins
+@mixin heading($size) {
+  font-family: $font-family-base;
+  font-weight: 600;
+  line-height: 1.2;
+  
+  @if $size == h1 {
+    font-size: 2.5rem;
+  } @else if $size == h2 {
+    font-size: 2rem;
+  } @else if $size == h3 {
+    font-size: 1.75rem;
+  } @else if $size == h4 {
+    font-size: 1.5rem;
+  } @else if $size == h5 {
+    font-size: 1.25rem;
+  } @else if $size == h6 {
+    font-size: 1rem;
+  }
+}
+
+// Animation mixins
+@mixin transition($property: all, $duration: 0.3s, $timing: ease) {
+  transition: $property $duration $timing;
+}
+
+@mixin fade-in($duration: 0.3s) {
+  opacity: 0;
+  animation: fadeIn $duration ease-in forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
